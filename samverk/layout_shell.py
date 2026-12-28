@@ -60,6 +60,7 @@ SURFACES = {
     "mirrors": "Mirrors",
     "new_mirror": "New mirror",
     "admin": "Admin",
+    "help": "Help",
 }
 
 NAV_ORDER = ("home", "repositories", "issues", "pull_requests",
@@ -67,18 +68,19 @@ NAV_ORDER = ("home", "repositories", "issues", "pull_requests",
 
 LINKS = {
     "home": ("repositories", "issues", "pull_requests", "explore",
-             "notifications", "settings", "admin", "new_repository"),
+             "notifications", "settings", "admin", "new_repository", "help"),
     "repositories": ("home", "new_repository", "mirrors"),
     "issues": ("home", "repositories"),
     "pull_requests": ("home", "repositories"),
     "explore": ("home", "repositories"),
     "notifications": ("home",),
-    "settings": ("home", "tokens", "mirrors"),
+    "settings": ("home", "tokens", "mirrors", "help"),
     "tokens": ("settings", "home"),
     "new_repository": ("repositories", "home"),
     "mirrors": ("settings", "new_mirror", "home"),
     "new_mirror": ("mirrors", "home"),
     "admin": ("home", "settings"),
+    "help": ("home", "settings", "tokens", "new_repository"),
 }
 
 FINDABILITY_TASKS = {
