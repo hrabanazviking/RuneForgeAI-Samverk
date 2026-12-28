@@ -143,3 +143,17 @@ Default branch `main` at [`df09ac740607`](https://github.com/hrabanazviking/Rune
 6. samverk/abuse_queue.py _row_to_report: enforce an explicitly typed list of integer sequence identifiers before constructing immutable records, improving diagnostics for legacy malformed metadata; fixture wrong element types and well-formed rows.
 7. samverk/abuse_queue.py my_reports: offer an optional state filter with the existing stable order, improving review of closed history; check empty and mixed-state fictional records.
 8. samverk/abuse_queue.py QueueEntry: expose a typed verification snapshot version or sequence boundary so consumers know which chain check produced the status; compare two successive fixture snapshots.
+
+## 2026-12-28
+
+Default branch `main` at [`0ceaf294fb82`](https://github.com/hrabanazviking/RuneForgeAI-Samverk/tree/0ceaf294fb82c65e0bb2466c0e373f87e98e84e6); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Repository health, account-deletion and advisory-refresh modules; today's separate feature and token-bound list review excluded..
+
+1. samverk/advisory_refresh.py make_url_fetcher: cap accepted advisory payload bytes before whole-response allocation, reporting an oversized feed as a failed refresh without replacing standing data; fake response bodies at and one byte above the configured cap.
+2. samverk/advisory_refresh.py history: validate the optional limit as a positive bounded integer instead of coercing arbitrary values with int; test bool, negative, float and valid values through a disposable store.
+3. samverk/repo_health.py assess_repository: separate a timed-out fsck from proved corruption in the health receipt, so operators avoid an unnecessary repair; exercise fake run_git_in timeout, real-looking corruption diagnostic and success.
+4. samverk/account_deletion.py inventory: establish a read transaction for related per-table counts and status instead of a mixed-time inventory under concurrent writes; test with a synthetic writer on a second connection while preserving audit-retention policy.
+5. samverk/account_deletion.py execute_due: test one failed finalization amid multiple eligible accounts and report per-item outcomes without changing grace-period eligibility or executing a real deletion; use disposable fixture accounts and a forced database exception.
+
+Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
