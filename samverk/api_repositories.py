@@ -383,12 +383,12 @@ class RepositoriesAPI:
         """The repositories this caller may read,
         in the list envelope: every repository in
         the instance, in id order, filtered through
-        S-190's engine for this caller before any
-        row is serialised -- an unreadable
-        repository contributes no row, no name, and
-        no count, exactly as the landed faces keep
-        it. Anonymous callers read as the web's
-        anonymous."""
+        S-238's repository-read authorization (the
+        S-190 role and the credential's scope ceiling)
+        before any row is serialised -- a repository
+        outside either grant contributes no row, no
+        name, and no count. Anonymous callers read
+        as the web's anonymous."""
         limit = self._check_limit(limit)
         identity = self._caller(header, required=False)
         visible: list[Repository] = []
@@ -397,8 +397,14 @@ class RepositoriesAPI:
             current = self._repos.get_by_id(int(found["id"]))
             if current is None:
                 continue
-            if self._engine.resolve(identity.user, current).role:
-                visible.append(current)
+            try:
+                auth = self._authorize(
+                    identity, current.owner, current.name, "read", "repo")
+            except RepositoriesAPIError as exc:
+                if exc.reason in ("repo_not_found", "insufficient_scope"):
+                    continue
+                raise
+            visible.append(auth.repository)
         return self._envelope(
             "repositories",
             [repository_to_dict(repo) for repo in visible],

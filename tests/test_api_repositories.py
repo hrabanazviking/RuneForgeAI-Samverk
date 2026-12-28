@@ -217,6 +217,46 @@ class RepositoriesAPITests(unittest.TestCase):
         self.assertFalse(capped["complete"])
         self.assertEqual(capped["limit"], 2)
 
+    def test_list_fine_token_filters_scope_before_limit_and_count(self):
+        fine = FineTokenStore(self.w.conn, self.w.accounts,
+                              audit=self.w.audit, time_fn=self.w.clock)
+        _, secret = fine.create_token(
+            self.w.owner.id, "volmarr", "priv", "private only",
+            {"metadata:read"}, self.w.clock.now + 3600)
+        header = "Bearer " + secret
+        # The bound repo is last in ID order, beyond limit=1 before filtering.
+        page = self.w.api.list_repositories(header, limit=1)
+        self.assertEqual(page["repositories"], [
+            self.w.api.get_repository(header, "volmarr", "priv")])
+        self.assertEqual((page["total"], page["returned"], page["complete"]),
+                         (1, 1, True))
+        self.assertEqual(self._error(self.w.api.get_repository, header,
+                         "volmarr", "pub").reason, "insufficient_scope")
+
+    def test_list_classic_token_without_repo_scope_is_empty(self):
+        classic = AccessTokenStore(self.w.conn, self.w.accounts,
+                                  audit=self.w.audit, time_fn=self.w.clock)
+        _, profile = classic.create_token(
+            self.w.owner.id, "profile only", {"profile:read"},
+            self.w.clock.now + 3600)
+        header = "Bearer " + profile
+        page = self.w.api.list_repositories(header)
+        self.assertEqual((page["repositories"], page["total"],
+                          page["returned"], page["complete"]),
+                         ([], 0, 0, True))
+        self.assertEqual(self._error(self.w.api.get_repository, header,
+                         "volmarr", "pub").reason, "insufficient_scope")
+
+    def test_list_repo_scopes_preserve_account_visibility(self):
+        own = self.w.api.list_repositories(basic("volmarr", PW))
+        for token in (self.w.owner_read, self.w.owner_write):
+            self.assertEqual(self.w.api.list_repositories("Bearer " + token),
+                             own)
+        fine_header = "Bearer " + self.w.fine_pub
+        self.assertEqual(
+            self.w.api.list_repositories(fine_header)["repositories"],
+            [self.w.api.get_repository(fine_header, "volmarr", "pub")])
+
     def test_list_leak_equivalence_for_a_stranger(self):
         with tempfile.TemporaryDirectory() as td:
             bare = make_world(Path(td), with_secret=False)
