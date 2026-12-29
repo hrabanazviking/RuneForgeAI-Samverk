@@ -157,3 +157,18 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Repository he
 5. samverk/account_deletion.py execute_due: test one failed finalization amid multiple eligible accounts and report per-item outcomes without changing grace-period eligibility or executing a real deletion; use disposable fixture accounts and a forced database exception.
 
 Limitations: Proposal only; no tests executed or code changes. No padding; historical overlap checks applied.
+
+## 2026-12-29
+
+Default branch `main` at [`4e4d2f15a2c5`](https://github.com/hrabanazviking/RuneForgeAI-Samverk/tree/4e4d2f15a2c50328e3672da649cf273153f9ebf8); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: samverk/repo_home.py; health_status.py, refs.py, config.py.
+
+1. samverk/repo_home.py validate_ref: reject non-string values before converting them into potentially meaningful branch labels; test None as default, integers and valid strings.
+2. samverk/repo_home.py validate_repo_path: preserve the deliberate root aliases but refuse non-string input with typed path_invalid rather than converting a scalar into a possible path; test None, root, integer and legitimate filename.
+3. samverk/repo_home.py tree_at: use a small cached index for already-read directory entries during a multi-path request, keyed by immutable tree OID; benchmark two sibling lookups with a synthetic ObjectReader and confirm equal results.
+4. samverk/repo_home.py resolve_commit: ensure the resolved object is an actual commit (including annotated tag peel if supported) before tree reads and distinguish known noncommit from unknown reference; use a fake object reader with tag and blob cases.
+5. samverk/repo_home.py README_CANDIDATES: define deterministic selection when two differently cased paths match same candidate so one host cannot select a different README than another; test case-only competing entries in a fake tree.
+6. samverk/repo_home.py blob_at: introduce a consistent typed distinction between nonfile entry kinds (directory, submodule and symlink mode where relevant) while retaining permission behavior and no writes; test fake tree entries of each recognized type.
+
+Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
