@@ -22,6 +22,9 @@ The laws:
 - **Dedupe.** Content already stored is never rewritten: a
   second `put` of the same oid reports `deduped` and the
   existing file is untouched.
+- **Staging is per-write.** Bytes land in a staging file unique to
+  the write, in the object's own directory, and every exit —
+  publish, mismatch, or error — leaves no staging file behind.
 - **The oid is the only name.** Oids are validated as exactly
   64 lowercase hex characters before they ever form a path —
   no traversal, no surprises (the S-013 discipline, restated
@@ -33,6 +36,7 @@ from __future__ import annotations
 import hashlib
 import os
 import re
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -136,18 +140,31 @@ class LFSStore:
             raise LFSError("oid_mismatch",
                            "A different object already sits under that oid.")
         dest.parent.mkdir(parents=True, exist_ok=True)
-        tmp = dest.with_name(f".tmp-{os.getpid()}-{oid[:12]}")
-        digest = hashlib.sha256()
-        with open(tmp, "wb") as fh:
-            digest.update(data)
-            fh.write(data)
-        if digest.hexdigest() != oid:
+        # The staging name is unique to THIS write. The old name —
+        # pid + oid prefix — was shared by every concurrent put of
+        # the same object in this process: two writers truncated,
+        # unlinked and published over each other (Sága's bug-scan
+        # finding, 2026-12-29). mkstemp creates the file O_EXCL with
+        # a random suffix, in the object's own directory so the
+        # publish below stays an atomic same-filesystem rename.
+        fd, tmp_name = tempfile.mkstemp(dir=dest.parent,
+                                        prefix=f".tmp-{oid[:12]}-")
+        tmp = Path(tmp_name)
+        try:
+            digest = hashlib.sha256()
+            with os.fdopen(fd, "wb") as fh:
+                digest.update(data)
+                fh.write(data)
+            if digest.hexdigest() != oid:
+                raise LFSError("oid_mismatch",
+                               "The bytes do not hash to the claimed oid; "
+                               "nothing was stored.")
+            restrict_to_owner(tmp)
+            os.replace(tmp, dest)   # atomic publish
+        finally:
+            # Every exit removes this write's staging file; after a
+            # successful publish the path is already gone.
             tmp.unlink(missing_ok=True)
-            raise LFSError("oid_mismatch",
-                           "The bytes do not hash to the claimed oid; "
-                           "nothing was stored.")
-        restrict_to_owner(tmp)
-        os.replace(tmp, dest)   # atomic publish
         return LFSObject(oid, len(data), deduped=False)
 
     def read(self, oid: str) -> bytes:
