@@ -172,3 +172,42 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: samverk/repo_
 6. samverk/repo_home.py blob_at: introduce a consistent typed distinction between nonfile entry kinds (directory, submodule and symlink mode where relevant) while retaining permission behavior and no writes; test fake tree entries of each recognized type.
 
 Limitations: Static proposal-only; no execution or changes. Limited to inspected source and compared cumulative ledger; no padding.
+
+
+## 2026-12-30
+
+Default branch `main` at [`d134c84b140a`](https://github.com/hrabanazviking/RuneForgeAI-Samverk/tree/d134c84b140a12bac380323cae8fcccb0954b80c); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source sampling at verified default commit: samverk/repo_stats.py, samverk/repo_insights.py, samverk/saved_filters.py, samverk/sync_status.py. Cumulative SAGA_IDEAS.md read and compared, including prior dated sections. No execution or exhaustive audit.
+
+1. **samverk/repo_stats.py RepoStatsService.summary** — Bind contributor walk to same ref fingerprint as aggregate stats, retry or mark drift if refs change
+   - Payoff: Consistent summary under concurrent activity
+   - Check: Fake changed ref set between cache lookup and walk
+2. **samverk/repo_stats.py RepoStatsService.summary** — Keep a separate status for failed contributor traversal instead of empty history
+   - Payoff: Preserve truthful statistics
+   - Check: Mock Git nonzero status on nonempty repo
+3. **samverk/repo_insights.py RepoInsightsService.insights** — Use a single read snapshot for push and private fetch totals
+   - Payoff: Avoid mixed-time traffic totals
+   - Check: Inject write between two queries
+4. **samverk/repo_insights.py _when** — Handle invalid/out-of-range epoch as unavailable with typed diagnostic
+   - Payoff: Keep insights page available despite invalid historical timestamp
+   - Check: Extreme epoch fixture
+5. **samverk/saved_filters.py list_filters** — Validate optional target using same allowed enum as save_filter
+   - Payoff: Distinguish invalid target from empty filter list
+   - Check: Unknown target versus no saved filters
+6. **samverk/saved_filters.py run_filter** — Pin saved target when applying search and verify target-specific results
+   - Payoff: Prevent a saved issues filter returning unrelated PR results
+   - Check: Stub search with mixed kinds
+7. **samverk/saved_filters.py list_filters** — Add deterministic bounded page option to personal filters
+   - Payoff: Predictable large-list rendering
+   - Check: Equal timestamps across page boundaries
+8. **samverk/sync_status.py _state_of** — Report unknown persisted last_status separately rather than pending
+   - Payoff: Operators see malformed state rather than apparent normal wait
+   - Check: Unexpected status value
+9. **samverk/sync_status.py plain_failure_reason** — Store structured reason codes alongside text, keeping fallback detail bounded/redacted
+   - Payoff: Stable actionable diagnostics across Git wording changes
+   - Check: Synthetic network/auth/unknown reason strings
+10. **samverk/sync_status.py _when** — Treat invalid timestamp as unavailable, keeping it distinct from never
+   - Payoff: Avoid failing entire sync status projection
+   - Check: None, valid epoch, overflow fixture
+
