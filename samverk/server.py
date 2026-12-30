@@ -17,6 +17,12 @@ CSRF token bound to its session cookie *before* routing — a request
 that fails the check is refused 403 and reaches no handler, so a
 route added by a later slice inherits the protection by construction
 and cannot forget it. Safe methods never require a token.
+
+C-001a gives the GET side its route register (routes.py): the
+three GET routes are entries in one explicit register, the
+handler dispatches only through it, and the path is decoded
+strictly — a path that is not strictly decodable is refused
+400 before it becomes a routing question.
 """
 
 from __future__ import annotations
@@ -38,6 +44,7 @@ from .http_security import (
     validate_csrf_token,
 )
 from .platform_seam import ensure_dir
+from .routes import PathDecodeError, Route, RouteRegister
 
 # A CSRF check needs the form field at most; bodies beyond this are
 # not read for the gate (payload size law is S-255's, the gate only
@@ -245,20 +252,40 @@ class _Handler(BaseHTTPRequestHandler):
         finally:
             conn.close()
 
+    def _root(self) -> None:
+        self._send_json(200, {"service": "samverk", "version": __version__})
+
+    def _healthz(self) -> None:
+        code, payload = _health_payload(self._cfg)
+        self._send_json(code, payload)
+
     def _route_get(self) -> None:
-        path = self.path.split("?", 1)[0]
-        if path == "/healthz":
-            code, payload = _health_payload(self._cfg)
-            self._send_json(code, payload)
-        elif path == "/admin/status":
-            self._admin_status()
-        elif path == "/":
-            self._send_json(200, {"service": "samverk", "version": __version__})
-        else:
+        # C-001a: dispatch only through the register (routes.py);
+        # a path that is not strictly decodable is a bad request
+        # before it is a routing question.
+        try:
+            route = ROUTES.match("GET", self.path)
+        except PathDecodeError:
+            self._send_error(400, "bad_request")
+            return
+        if route is None:
             self._send_error(404, "not_found")
+            return
+        route.handler(self)
 
     def do_GET(self) -> None:
         self._guarded(self._route_get)
+
+
+# C-001a: the route register — the single source of routing truth.
+# Every GET route the composed server answers is an entry here
+# and nowhere else; later composition slices add their entries
+# here, in roadmap order.
+ROUTES = RouteRegister([
+    Route("GET", "/", "root", _Handler._root),
+    Route("GET", "/healthz", "healthz", _Handler._healthz),
+    Route("GET", "/admin/status", "admin_status", _Handler._admin_status),
+])
 
 
 def make_server(cfg: Config) -> ThreadingHTTPServer:
