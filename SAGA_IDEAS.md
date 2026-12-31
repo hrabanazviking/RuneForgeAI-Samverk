@@ -211,3 +211,28 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
    - Payoff: Avoid failing entire sync status projection
    - Check: None, valid epoch, overflow fixture
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`c595815d8aa6`](https://github.com/hrabanazviking/RuneForgeAI-Samverk/tree/c595815d8aa6437e84fe64967053189ae2a9fc34); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **samverk/api_repositories.py RepositoriesAPI.get_contents** — Include resolved commit OID in all tree/blob response kinds in addition to the symbolic ref.
+   - Payoff: Makes repeated artifact reads reproducible even if a branch advances.
+   - Check: Mock ref movement between calls and assert each response identifies its own resolved commit.
+2. **samverk/api_repositories.py RepositoriesAPI.get_contents** — Move the blob-size cap into a bounded object-read contract before full blob materialization, retaining current error shape.
+   - Payoff: Bounds resources for large ordinary repository files.
+   - Check: Use fake object reader indicating an over-budget blob and verify full content is never requested.
+3. **samverk/api_repositories.py RepositoriesAPI.get_contents** — Define pagination for very large tree answers, including cursor tied to commit and path.
+   - Payoff: Keeps client tree browsing practical on repositories with large directories.
+   - Check: Enumerate synthetic tree pages and compare union to the existing ordered listing.
+4. **samverk/api_repositories.py RepositoriesAPI._entry_dict** — Expose a documented display category for executable and symbolic-link modes without changing the underlying Git type.
+   - Payoff: Improves tree browsing and keeps raw mode authoritative.
+   - Check: Check synthetic regular/executable/symlink/gitlink entries and unchanged mode fields.
+5. **samverk/api_repositories.py RepositoriesAPI.get_contents** — Consolidate duplicate tree response construction so nested and root paths cannot drift in field defaults.
+   - Payoff: Reduces maintenance burden across API revisions.
+   - Check: Golden response-key contract for root tree and nested tree.
+
+Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
