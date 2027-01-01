@@ -236,3 +236,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Golden response-key contract for root tree and nested tree.
 
 Coverage note: 5 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`f23ae6dc84ad`](https://github.com/hrabanazviking/RuneForgeAI-Samverk/tree/f23ae6dc84ad931790cbda4783c315bb397ed7cb); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **samverk/repo_stats.py render_summary_page** — Show computation receipt: Render graph summary's computation time and cache status beside the aggregate counts.
+   - Payoff: Readers can assess freshness without inferring it.
+   - Check: Render two mock summaries with cache flag changes..
+2. **samverk/repo_stats.py RepoStatsService.summary** — Bound contributor list view: Offer an optional pagination layer after aggregation, retaining exact full count separately.
+   - Payoff: Large histories remain readable.
+   - Check: Fixture with 100 author identities and repeated counts..
+3. **samverk/repo_insights.py RepoInsights** — Model size observation separately: Attach independent size-observation time rather than imply graph summary timestamp applies to filesystem measurement.
+   - Payoff: Honest mixed-time metrics.
+   - Check: Fake summary cached yesterday and size measured today..
+4. **samverk/saved_filters.py render_sidebar** — Render original target grouping count: Display count beside each target heading without exposing query values.
+   - Payoff: Better navigation when filters grow.
+   - Check: Render two issues and one PR fixture..
+5. **samverk/saved_filters.py get_filter** — Apply shared normalized-name lookup: Use same name validation/normalization rules on retrieval and creation while retaining compatibility for existing saved names.
+   - Payoff: Predictable retrieval of valid labels.
+   - Check: Compare stored then fetched trimmed name using fixture..
+6. **samverk/saved_filters.py delete_filter** — Expose deletion receipt: Distinguish removed entry from ordinary missing/repeated deletion in an optional response contract.
+   - Payoff: Clear retry semantics.
+   - Check: Remove synthetic personal filter and repeat..
+7. **samverk/sync_status.py render_sync_status_page** — Semantic timestamp markup: Render recorded times using datetime attribute with unchanged plain-language labels.
+   - Payoff: Enables accessible interpretation and machine-readable dates.
+   - Check: Parse mock last attempt and absent success markup..
+8. **samverk/sync_status.py status_to_dict** — Expose provenance for absent object count: Distinguish migrated old record with no count from new measured zero without changing count null semantics.
+   - Payoff: Avoids confusing unavailable with zero.
+   - Check: Synthetic legacy and new row fixtures..
+9. **samverk/saved_filters.py SavedFilterStore** — Add revision precondition to edits: If adding an edit operation, preserve personal filter identity and require matching updated-at revision to avoid stale overwrites.
+   - Payoff: Safe multi-tab edits.
+   - Check: Two offline snapshots followed by first edit and stale second edit..
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
