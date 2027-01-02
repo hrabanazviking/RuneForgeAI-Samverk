@@ -53,6 +53,7 @@ FOCUS_ORDER = {
     "mirrors": ("nav_home", "add_mirror_button", "exit_to_nav"),
     "new_mirror": ("nav_home", "add_mirror_button", "exit_to_nav"),
     "admin": ("nav_home", "exit_to_nav"),
+    "help": ("nav_home", "exit_to_nav"),
 }
 
 # Focus outline (px) declared per focusable; exit stop is shell chrome.
