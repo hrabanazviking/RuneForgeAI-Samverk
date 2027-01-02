@@ -420,7 +420,7 @@ def render_nesting_preview(org: Organization,
     lost — every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Nested teams — preview — "
         f"{escape_html_text(org.name)} — Samverk</title></head>",
         "<body>",
@@ -488,7 +488,7 @@ def render_team_tree_page(org: Organization,
             roots.append(team)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Team tree — {escape_html_text(org.name)}"
         " — Samverk</title></head>",
         "<body>",

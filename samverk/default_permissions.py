@@ -302,7 +302,7 @@ def render_default_permission_page(
                   f"collaborator grants only.")
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Default repository permission — "
         f"{escape_html_text(default.org_name)} — "
         f"Samverk</title></head>",

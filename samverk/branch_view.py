@@ -243,7 +243,7 @@ def render_deleted_branches_page(view: BranchListView) -> str:
     restore form; an empty ledger says so plainly."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — deleted "
         "branches — Samverk</title></head>",
         "<body>",

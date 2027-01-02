@@ -920,7 +920,7 @@ def render_dependency_review_page(review: DependencyReview,
     heading = title or (
         f"Dependency review — {review.full_name} "
         f"#{review.number}")
-    return ("<!DOCTYPE html><html><head><title>"
+    return ("<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
             + escape_html_text(heading)
             + "</title></head><body><h1>"
             + escape_html_text(heading) + "</h1>"

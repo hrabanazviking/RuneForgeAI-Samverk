@@ -560,7 +560,7 @@ def render_outside_collaborators_page(
     label = f"{repo.owner}/{repo.name}"
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Outside collaborators — "
         f"{escape_html_text(label)} — Samverk</title></head>",
         "<body>",
@@ -622,7 +622,7 @@ def render_owner_collaborators_page(
     S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Outside collaborators — "
         f"{escape_html_text(owner)} — Samverk</title></head>",
         "<body>",

@@ -373,7 +373,7 @@ def render_repo_home_page(home: RepoHome) -> str:
     who = escape_html_text(home.full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{who} — Samverk</title></head>",
         "<body>",
         f"<h1>{who}</h1>",

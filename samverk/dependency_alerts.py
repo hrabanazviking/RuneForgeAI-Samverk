@@ -1459,7 +1459,7 @@ def render_alert_page(alert: DependencyAlert, events=(),
         rows = "<li>No lifecycle transitions yet.</li>"
     banner = render_advisory_banner(info) if info else ""
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -1511,7 +1511,7 @@ def render_alerts_page(alerts, full_name: str,
         rows = "<li>No dependency alerts.</li>"
     banner = render_advisory_banner(info) if info else ""
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title) + " -- "

@@ -14,7 +14,7 @@ targets per S-386); the device matrix is the test list.
   words, everywhere it appears.
 - **One real run, claimed exactly.** On 2026-11-22
   the rendered reach page was loaded in a real
-  Mozilla Firefox 159.0 (headless, purplelongship)
+  Mozilla Firefox 159.0 (headless)
   and a screenshot captured at 1280x800. That is a
   render check of ONE cell (firefox/desktop) -- not
   an interactive verification, and it proves nothing
@@ -27,11 +27,9 @@ targets per S-386); the device matrix is the test list.
   vendor-prefixed or browser-only token appears in
   any Samverk module source (this module excluded:
   it names the tokens in order to ban them) or in
-  rendered output. Small screens: the viewport audit
-  finds a DEFECT -- no page module emits a viewport
-  meta tag, so phone/tablet rendering cannot be
-  claimed; the defect is named viewport_meta_missing
-  in every small-screen cell and owned by S-416.
+  rendered output. The viewport audit checks page
+  metadata. Phone and tablet verification still
+  requires a recorded device run under S-416.
 - **No cross-browser claims, ever.** A run in one
   browser claims nothing about another; asking is
   refused by name (cross_browser_claim). Unknown
@@ -72,7 +70,7 @@ FORM_VIEWPORT_CSS_PX = {"desktop": 1280, "phone": 360,
 RUNS = {
     ("firefox", "desktop"): {
         "browser_version": "Mozilla Firefox 159.0",
-        "machine": "purplelongship, x86-64",
+        "machine": "x86-64",
         "method": "headless screenshot of the rendered "
                   "browser-reach page at 1280x800",
         "date": "2026-11-22",
@@ -266,8 +264,6 @@ def render_browser_reach_page(data: dict) -> str:
         parts.append(f"<li>{escape_html_text(text)}</li>")
     parts.append("</ul>")
     parts.append(
-        "<p>Small screens are NOT PROVEN: no page module "
-        "emits a viewport meta tag (defect "
-        "viewport_meta_missing), owned by the S-416 "
-        "portability gate.</p>")
+        "<p>Small screens are NOT PROVEN. Verification requires "
+        "a recorded device run under the S-416 portability gate.</p>")
     return "\n".join(parts)

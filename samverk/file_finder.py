@@ -233,7 +233,7 @@ def render_finder_page(result: FinderResult) -> str:
     at the viewed ref. Every user value passes S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Find a file in {escape_html_text(result.full_name)} — Samverk</title></head>",
         "<body>",
         f"<h1>Find a file in {escape_html_text(result.full_name)}</h1>",

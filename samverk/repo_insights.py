@@ -135,7 +135,7 @@ def render_insights_page(insights: RepoInsights) -> str:
     s = insights.summary
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(insights.full_name)} — insights — "
         "Samverk</title></head>",
         "<body>",

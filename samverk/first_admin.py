@@ -283,7 +283,7 @@ def render_first_admin_home(
     who = escape_html_text(username)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Home — {who} — Samverk</title></head>",
         "<body>",
         f"<h1>Welcome, {who}</h1>",

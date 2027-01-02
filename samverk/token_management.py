@@ -143,7 +143,7 @@ def render_settings_home(username: str) -> str:
     ]
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Settings — {who} — Samverk</title></head>",
         "<body>",
         "<h1>Settings</h1>",
@@ -167,7 +167,7 @@ def render_token_list_page(
     who = escape_html_text(username)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Personal access tokens — {who} — Samverk</title></head>",
         "<body>",
         "<h1>Personal access tokens</h1>",

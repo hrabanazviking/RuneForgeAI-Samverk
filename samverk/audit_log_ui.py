@@ -716,7 +716,7 @@ def render_audit_log_page(view: AuditView,
     HTML through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(title)} \u2014 "
         f"{escape_html_text(view.scope_name)} \u2014 Samverk</title></head>",
         "<body>",

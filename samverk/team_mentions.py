@@ -611,7 +611,7 @@ def render_team_mentions_page(recipient: str,
     never colour-only."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Team mentions — {escape_html_text(recipient)} "
         "— Samverk</title></head>",
         "<body>",

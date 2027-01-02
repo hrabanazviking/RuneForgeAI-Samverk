@@ -632,7 +632,7 @@ def render_policy_page(policy: OrgRepoPolicy) -> str:
               f"included.")
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Repository creation policy — "
         f"{escape_html_text(policy.org_name)} — "
         f"Samverk</title></head>",
@@ -670,7 +670,7 @@ def render_repo_list_page(org_name: str,
         if filters else "No filters."
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Repositories — "
         f"{escape_html_text(org_name)} — Samverk</title></head>",
         "<body>",

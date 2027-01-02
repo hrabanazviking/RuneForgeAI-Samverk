@@ -557,7 +557,7 @@ def render_wiki_index_page(index: WikiIndex) -> str:
     full = escape_html_text(index.full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{full} \u2014 wiki \u2014 Samverk</title></head>",
         "<body>",
         f"<h1>Wiki \u2014 {full}</h1>",
@@ -605,7 +605,7 @@ def render_wiki_page_view(view: WikiPageView) -> str:
     title = escape_html_text(view.page.name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{title} \u2014 {full} wiki \u2014 Samverk</title></head>",
         "<body>",
         _nav_html(view),
@@ -680,7 +680,7 @@ def render_wiki_history_page(history: WikiHistory) -> str:
         heading += f" \u2014 {escape_html_text(history.page_title)}"
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{heading} \u2014 {full} \u2014 Samverk</title></head>",
         "<body>",
         f"<h1>{heading} \u2014 {full}</h1>",

@@ -646,7 +646,7 @@ def render_team_page(org: Organization, team: Team,
     every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(team.name)} — "
         f"{escape_html_text(org.name)} — Samverk</title></head>",
         "<body>",
@@ -705,7 +705,7 @@ def render_teams_page(org: Organization,
     description, escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Teams — {escape_html_text(org.name)} — Samverk</title></head>",
         "<body>",
         f"<h1>Teams in {escape_html_text(org.effective_display_name())}</h1>",

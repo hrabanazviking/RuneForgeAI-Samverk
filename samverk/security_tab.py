@@ -699,7 +699,7 @@ def render_security_tab_page(tab: SecurityTab,
     else:
         items = "<li>No alerts to list.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title) + " -- "
         + escape_html_text(tab.full_name)
         + "</title></head><body><h1>"

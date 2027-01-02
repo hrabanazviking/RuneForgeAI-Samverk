@@ -254,7 +254,7 @@ def render_profile_page(username: str, profile: Profile) -> str:
     display = profile.effective_display_name(username)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(display)} — Samverk</title></head>",
         "<body>",
         f"<h1>{escape_html_text(display)}</h1>",

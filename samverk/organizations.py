@@ -396,7 +396,7 @@ def render_org_page(org: Organization) -> str:
     stored alt text in an escaped attribute."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(org.effective_display_name())} — Samverk</title></head>",
         "<body>",
         f"<h1>{escape_html_text(org.effective_display_name())}</h1>",
@@ -426,7 +426,7 @@ def render_settings_home(org: Organization) -> str:
     findable always, promised never early."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Settings — {escape_html_text(org.name)} — Samverk</title></head>",
         "<body>",
         f"<h1>Settings for {escape_html_text(org.effective_display_name())}</h1>",

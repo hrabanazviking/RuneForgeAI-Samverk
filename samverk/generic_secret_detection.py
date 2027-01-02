@@ -373,7 +373,7 @@ def render_generic_detection_page(findings, title="Generic secret detection"):
     if not rows:
         rows = "<li>No generic secrets found.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

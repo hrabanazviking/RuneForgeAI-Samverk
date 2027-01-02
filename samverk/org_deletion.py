@@ -459,7 +459,7 @@ def render_org_deletion_page(
     name = escape_html_text(org.effective_display_name())
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Delete organization \u2014 {name}"
         " \u2014 Samverk</title></head>",
         "<body>",

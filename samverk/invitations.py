@@ -503,7 +503,7 @@ def render_invitations_page(invitations: list[Invitation],
     org_name = invitations[0].org_name if invitations else ""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Invitations — {escape_html_text(org_name)} "
         f"— Samverk</title></head>",
         "<body>",

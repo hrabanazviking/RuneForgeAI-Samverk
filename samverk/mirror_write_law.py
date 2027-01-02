@@ -224,7 +224,7 @@ def render_mirror_write_law_page(decision: WriteDecision) -> str:
     name = escape_html_text(decision.full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Mirror write law -- {name} -- Samverk</title></head>",
         "<body>",
         f"<h1>Mirror write law -- {name}</h1>",

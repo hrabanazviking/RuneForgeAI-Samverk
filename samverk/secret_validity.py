@@ -906,7 +906,7 @@ def render_validity_page(view: AlertValidity, checks=(),
                 "the validity of this credential is "
                 "unknown.</li>")
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -938,7 +938,7 @@ def render_validities_page(views, title: str = "Secret alert validity") -> str:
     if not rows:
         rows = "<li>No secret alerts.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

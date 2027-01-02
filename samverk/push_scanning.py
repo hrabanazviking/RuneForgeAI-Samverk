@@ -771,7 +771,7 @@ def render_push_scan_page(scan: PushScan, alerts=(),
         + "; generic detection: "
         + ("present" if scan.generic_available else "absent"))
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -802,7 +802,7 @@ def render_secret_alerts_page(alerts, title: str = "Secret alerts"
     if not rows:
         rows = "<li>No secret alerts.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

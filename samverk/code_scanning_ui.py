@@ -1295,7 +1295,7 @@ def render_alerts_page(alerts, full_name: str,
     if not rows:
         rows = "<li>No code scanning alerts.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -1333,7 +1333,7 @@ def render_alert_detail_page(detail: AlertDetail,
     if not events:
         events = "<li>No dismissals or reopenings yet.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -1371,7 +1371,7 @@ def render_annotations_page(annotations, full_name: str,
         rows = ("<li>No code scanning findings stand "
                 "on this pull request's changed lines.</li>")
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

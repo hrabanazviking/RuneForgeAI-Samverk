@@ -267,7 +267,7 @@ def render_large_files_page(view: LargePrView) -> str:
     true counts and the per-file road said in words."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — pull request "
         f"#{view.number} — files — Samverk</title>",
         stylesheet_link_tag(),
@@ -316,7 +316,7 @@ def render_large_file_page(view: LargePrView,
     file = entry.file
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — pull request "
         f"#{view.number} — {escape_html_text(item.path)} — "
         "Samverk</title>",

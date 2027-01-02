@@ -900,7 +900,7 @@ def render_group_page(group: InstanceGroup,
     every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(group.name)} — Samverk</title></head>",
         "<body>",
         f"<h1>{escape_html_text(group.name)}</h1>",
@@ -957,7 +957,7 @@ def render_groups_page(groups: list[InstanceGroup]) -> str:
     description, escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Groups — Samverk</title></head>",
         "<body>",
         "<h1>Instance-wide groups</h1>",
@@ -984,7 +984,7 @@ def render_group_nesting_preview(preview: GroupNestingPreview) -> str:
     lost — every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Nested groups — preview — Samverk</title></head>",
         "<body>",
         f"<h1>Before you save: {escape_html_text(preview.group_name)}</h1>",
@@ -1050,7 +1050,7 @@ def render_group_tree_page(groups: list[InstanceGroup]) -> str:
             roots.append(group)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Group tree — Samverk</title></head>",
         "<body>",
         "<h1>Group tree</h1>",

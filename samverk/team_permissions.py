@@ -425,7 +425,7 @@ def render_team_permissions_page(
     ladder = " / ".join(role_word(r) for r in ROLES)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Repository permissions — "
         f"{escape_html_text(team.name)} — "
         f"{escape_html_text(org.name)} — Samverk</title></head>",

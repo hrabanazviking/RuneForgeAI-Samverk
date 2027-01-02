@@ -381,7 +381,7 @@ def render_org_audit_page(org: Organization,
         f"{counts['organization']} organization.")
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Audit log \u2014 {name} \u2014 Samverk</title></head>",
         "<body>",
         f"<h1>Audit log for {name}</h1>",

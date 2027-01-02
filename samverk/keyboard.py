@@ -108,7 +108,7 @@ def render_keyboard_help_page() -> str:
     """The one help page, rendered from the registry."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Keyboard shortcuts — Samverk</title></head>",
         "<body>",
         "<h1>Keyboard shortcuts</h1>",

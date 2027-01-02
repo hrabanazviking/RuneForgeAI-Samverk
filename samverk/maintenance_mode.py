@@ -300,7 +300,7 @@ def render_maintenance_page(state: MaintenanceState) -> str:
     stated whole. Every operator value escaped (S-010)."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Maintenance mode -- Samverk</title></head>",
         "<body>",
         "<h1>Maintenance mode</h1>",

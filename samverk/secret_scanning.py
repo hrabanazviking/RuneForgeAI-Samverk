@@ -340,7 +340,7 @@ def render_secret_scanning_page(findings, title="Secret scanning"):
     if not rows:
         rows = "<li>No secret shapes found.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

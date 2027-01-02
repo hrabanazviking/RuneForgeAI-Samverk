@@ -716,7 +716,7 @@ def render_push_protection_page(decision: PushProtectionDecision,
         if rows:
             rows = "<ul>" + rows + "</ul>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

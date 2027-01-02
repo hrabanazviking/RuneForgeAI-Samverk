@@ -641,7 +641,7 @@ def render_security_overview_page(overview: SecurityOverview,
             "open them to you.</p>")
     affected += "</section>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title) + " -- "
         + escape_html_text(overview.scope_name)
         + "</title></head><body><h1>"

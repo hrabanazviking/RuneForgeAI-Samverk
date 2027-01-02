@@ -614,7 +614,7 @@ def render_resolution_page(resolution: Resolution) -> str:
     who = resolution.username or "An anonymous visitor"
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Permission — "
         f"{escape_html_text(resolution.full_name)} — "
         f"Samverk</title></head>",
@@ -657,7 +657,7 @@ def render_matrix_page(resolutions: list[Resolution]) -> str:
         label = "no repository"
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Permission matrix — "
         f"{escape_html_text(label)} — Samverk</title></head>",
         "<body>",

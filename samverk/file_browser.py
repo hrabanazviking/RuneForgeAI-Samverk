@@ -181,7 +181,7 @@ def render_tree_page(view: TreeView) -> str:
     its last commit. All user-controlled values pass S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — "
         f"{escape_html_text(view.path or 'root')} — Samverk</title></head>",
         "<body>",

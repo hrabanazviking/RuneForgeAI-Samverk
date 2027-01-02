@@ -305,7 +305,7 @@ def render_insights_page(full_name: str,
     who = escape_html_text(full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Rule insights — {who} — Samverk</title>"
         "</head>",
         "<body>",

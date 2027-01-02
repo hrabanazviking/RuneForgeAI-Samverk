@@ -348,7 +348,7 @@ def render_billing_page(
         opening = "There is no billing on this instance."
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{title}</title></head>",
         "<body>",
         f"<h1>{heading}</h1>",

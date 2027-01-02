@@ -495,7 +495,7 @@ def render_gist_view_page(view: GistView) -> str:
             if view.can_edit else '')
     return (
         '<!DOCTYPE html>'
-        '<html lang="en"><head><meta charset="utf-8">'
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>Gist {gist.id} \u2014 Samverk</title></head>'
         '<body>'
         f'<h1>Gist {gist.id}</h1>'
@@ -537,7 +537,7 @@ def render_gist_list_page(owner: str, gists: list[Gist]) -> str:
             for g in gists) + '</ul>'
     return (
         '<!DOCTYPE html>'
-        '<html lang="en"><head><meta charset="utf-8">'
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape_html_text(owner)} \u2014 gists \u2014 '
         'Samverk</title></head><body>'
         f'<h1>Gists \u2014 {escape_html_text(owner)}</h1>'

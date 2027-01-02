@@ -1173,7 +1173,7 @@ def render_advisory_page(advisory: SecurityAdvisory,
                      + escape_html_text(advisory.withdrawn_reason)
                      + "</p>")
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title) + " -- "
         + escape_html_text(advisory.advisory_key)
         + "</title></head><body><h1>"
@@ -1202,7 +1202,7 @@ def render_advisories_page(full_name: str, advisories,
     else:
         items = "<li>No security advisories to list.</li>"
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title) + " -- "
         + escape_html_text(full_name)
         + "</title></head><body><h1>"

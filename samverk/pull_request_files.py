@@ -316,7 +316,7 @@ def render_files_page(view: PrFilesView, *,
     files named, every line through S-010's seam)."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — pull request "
         f"#{view.number} — files — Samverk</title>",
         stylesheet_link_tag(),

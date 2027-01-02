@@ -220,7 +220,7 @@ def render_sync_status_page(status: SyncStatus) -> str:
     name = escape_html_text(status.full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Sync status -- {name} -- Samverk</title></head>",
         "<body>",
         f"<h1>Sync status -- {name}</h1>",

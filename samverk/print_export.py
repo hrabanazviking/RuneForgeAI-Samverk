@@ -129,7 +129,7 @@ def render_blob_print_page(view: BlobView) -> str:
     a printed page must say what it is a print *of*."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — "
         f"{escape_html_text(view.path)} — print — Samverk</title>",
         stylesheet_link_tag(),
@@ -178,7 +178,7 @@ def render_diff_print_page(diffset: DiffSet, *, title: str,
     S-104's, unchanged, with its counts named."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(title)} — print — Samverk</title>",
         stylesheet_link_tag(),
         "</head>",

@@ -355,7 +355,7 @@ def render_drift_census_page(report: DriftCensusReport) -> str:
     alarm language. Every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Drift census -- Samverk</title></head>",
         "<body>",
         "<h1>Drift census</h1>",

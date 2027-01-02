@@ -233,7 +233,7 @@ class BlameViewer:
 def render_blame_page(view: BlameView) -> str:
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(view.full_name)} — blame "
         f"{escape_html_text(view.path)} — Samverk</title></head>",
         "<body>",

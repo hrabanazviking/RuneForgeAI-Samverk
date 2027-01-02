@@ -340,7 +340,7 @@ def render_role_guardrails_page(
     grants it — every value escaped through S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Admins — "
         f"{escape_html_text(repo.full_name)} — "
         f"Samverk</title></head>",

@@ -606,6 +606,6 @@ def render_refresh_page(store: AdvisoryRefreshStore,
                 if info.snapshot_date else "unknown")
             + ".</p>"
             + render_refresh_history(store.history()))
-    return ("<!DOCTYPE html><html><head><title>"
+    return ("<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
             + escape_html_text(title)
             + "</title></head><body>" + body + "</body></html>")

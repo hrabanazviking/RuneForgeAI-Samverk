@@ -362,7 +362,7 @@ def render_creation_page(preview: CreationPreview, *,
     view = preview.compare
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(preview.full_name)} — new pull "
         "request — Samverk</title>",
         stylesheet_link_tag(),

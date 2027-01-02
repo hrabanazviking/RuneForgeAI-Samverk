@@ -391,7 +391,7 @@ def render_members_page(org: Organization,
     last-owner rule stated in a plain sentence."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Members — {escape_html_text(org.name)} — Samverk</title></head>",
         "<body>",
         f"<h1>Members of {escape_html_text(org.effective_display_name())}</h1>",

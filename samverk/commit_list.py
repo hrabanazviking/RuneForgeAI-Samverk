@@ -152,7 +152,7 @@ class CommitLister:
 def render_commit_list_page(listing: CommitList) -> str:
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(listing.full_name)} — commits — "
         "Samverk</title></head>",
         "<body>",

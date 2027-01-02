@@ -10,14 +10,12 @@ This battery proves the matrix is complete (4
 browsers x 3 form factors = the test list), that
 exactly one cell carries a run -- firefox/desktop,
 render-checked in a real Firefox 159.0 headless
-screenshot on purplelongship, 2026-11-22 -- and
+screenshot, 2026-11-22 -- and
 that every other cell is NOT PROVEN in words with
 named reasons and no invented run. It proves the
 code-layer checks: S-386 touch audits green, no
-proprietary tokens, and the viewport defect
-(viewport_meta_missing, 70 page modules) detected
-and named, holding every small-screen cell at
-NOT PROVEN. Cross-browser claims are refused by
+proprietary tokens, and viewport metadata. Small-screen cells stay
+NOT PROVEN until a device run is recorded. Cross-browser claims are refused by
 name. Full verification of every cell belongs to
 the S-416 gate; this battery claims none of it.
 
@@ -91,17 +89,13 @@ class CodeLayerCheckTests(unittest.TestCase):
     def test_no_proprietary_tokens(self):
         self.assertEqual(audit_proprietary(), [])
 
-    def test_viewport_defect_detected_and_named(self):
-        problems = audit_viewport()
-        self.assertTrue(problems)
-        self.assertTrue(all(p.startswith("viewport_meta_missing:")
-                            for p in problems))
-        self.assertIn("viewport_meta_missing:audit_log_ui.py", problems)
+    def test_full_pages_have_viewport_metadata(self):
+        self.assertEqual(audit_viewport(), [])
 
-    def test_small_screen_cells_carry_viewport_reason(self):
+    def test_small_screen_cells_require_a_device_run(self):
         for e in reach_register():
             if e.form_factor in ("phone", "tablet"):
-                self.assertIn("viewport_meta_missing", e.reasons)
+                self.assertIn(f"no_run_recorded:{e.browser}/{e.form_factor}", e.reasons)
                 self.assertEqual(e.status, "NOT PROVEN")
         data = reach_data()
         self.assertEqual(data["small_screen_status"], "NOT PROVEN")
@@ -133,7 +127,7 @@ class RenderTests(unittest.TestCase):
         self.assertIn("Mozilla Firefox 159.0", page)
         self.assertIn("render checked", page)
         self.assertIn("NOT PROVEN", page)
-        self.assertIn("viewport_meta_missing", page)
+        self.assertIn("a recorded device run", page)
         self.assertIn("S-416", page)
         for label in ("Chrome", "Safari", "Edge"):
             self.assertIn(label, page)

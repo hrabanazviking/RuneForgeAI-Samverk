@@ -321,7 +321,7 @@ def render_gist_embed_document(embed: GistEmbed) -> str:
     gist = embed.gist
     return (
         "<!DOCTYPE html>"
-        '<html lang="en"><head><meta charset="utf-8">'
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         '<meta http-equiv="Content-Security-Policy" '
         'content="default-src \'none\'">'
         f"<title>Gist {gist.id} \u2014 Samverk embed</title>"

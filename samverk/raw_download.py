@@ -181,7 +181,7 @@ def render_pointer_page(raw: RawFile) -> str:
     resolved file's info — the download fact is stated."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(raw.full_name)} — "
         f"{escape_html_text(raw.path)} — Samverk</title></head>",
         "<body>",

@@ -703,7 +703,7 @@ def render_bypass_page(record: PushBypass,
                     "before it could be proven clean; no "
                     "finding was named.</p>")
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)
@@ -740,7 +740,7 @@ def render_bypass_list_page(records, full_name: str,
         body = ("<p>No push-protection bypasses stand "
                 "in this repository.</p>")
     return (
-        "<!DOCTYPE html><html><head><title>"
+        "<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
         + escape_html_text(title)
         + "</title></head><body><h1>"
         + escape_html_text(title)

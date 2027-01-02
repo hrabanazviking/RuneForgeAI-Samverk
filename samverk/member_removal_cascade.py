@@ -613,7 +613,7 @@ def render_removal_cascade_page(org: Organization,
     org_name = escape_html_text(org.name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Remove {name} — {org_name} — Samverk</title></head>",
         "<body>",
         f"<h1>Before you remove {name} from "

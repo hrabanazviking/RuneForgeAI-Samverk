@@ -203,7 +203,7 @@ class CommitDetailService:
 def render_commit_page(detail: CommitDetail) -> str:
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(detail.full_name)} — "
         f"{escape_html_text(detail.oid[:12])} — Samverk</title>",
         stylesheet_link_tag(),

@@ -109,7 +109,7 @@ def render_history_page(username: str,
     who = escape_html_text(username)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Sign-in and security history — {who} — Samverk</title>"
         "</head>",
         "<body>",

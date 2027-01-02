@@ -616,7 +616,7 @@ def render_problem_page(problem: Problem) -> str:
     S-010."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(problem.title)} — Samverk</title></head>",
         "<body>",
         f'<main class="problem" data-type="{escape_html_text(problem.type)}">',

@@ -213,7 +213,7 @@ def render_state_page(state: PageState) -> str:
     passes S-010; no script is ever emitted."""
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(state.title)} — Samverk</title></head>",
         "<body>",
         f'<main class="page-state page-state-{escape_html_attr(state.kind)}" '

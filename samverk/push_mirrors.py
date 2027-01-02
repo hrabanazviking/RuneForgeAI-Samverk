@@ -410,7 +410,7 @@ def render_push_mirrors_page(full_name: str,
     name = escape_html_text(full_name)
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>Push mirrors -- {name} -- Samverk</title></head>",
         "<body>",
         f"<h1>Push mirrors -- {name}</h1>",

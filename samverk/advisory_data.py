@@ -614,7 +614,7 @@ def render_advisories_page(store: AdvisoryStore,
             + "</p><p>" + escape_html_text(str(counts["total"]))
             + " advisories in this snapshot.</p>"
             + _advisory_list_html(store.all_advisories()))
-    return ("<!DOCTYPE html><html><head><title>"
+    return ("<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
             + escape_html_text(title)
             + "</title></head><body>" + body + "</body></html>")
 
@@ -635,6 +635,6 @@ def render_package_page(store: AdvisoryStore, ecosystem: str,
                    "this package.</p>")
     body = ("<h1>" + escape_html_text(title) + "</h1>"
             + render_advisory_banner(info) + listing)
-    return ("<!DOCTYPE html><html><head><title>"
+    return ("<!DOCTYPE html><html><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>"
             + escape_html_text(title)
             + "</title></head><body>" + body + "</body></html>")
