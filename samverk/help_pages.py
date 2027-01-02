@@ -448,7 +448,7 @@ def audit_help() -> list[str]:
 def _page(title: str, body_parts: list[str]) -> str:
     parts = [
         "<!DOCTYPE html>",
-        '<html lang="en"><head><meta charset="utf-8">',
+        '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">',
         f"<title>{escape_html_text(title)} — Samverk</title></head>",
         "<body>",
         render_nav("help"),
